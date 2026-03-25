@@ -1,0 +1,201 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    /* Dark-mode only palette */
+    --background: 0.09 0.005 285;
+    --foreground: 0.97 0 0;
+    --card: 0.13 0.012 310;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.13 0.012 310;
+    --popover-foreground: 0.97 0 0;
+    --primary: 0.52 0.22 2;
+    --primary-foreground: 0.97 0 0;
+    --secondary: 0.18 0.06 5;
+    --secondary-foreground: 0.97 0 0;
+    --muted: 0.18 0.025 310;
+    --muted-foreground: 0.72 0 0;
+    --accent: 0.22 0.08 5;
+    --accent-foreground: 0.97 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.97 0 0;
+    --input: 0.97 0 0;
+    --ring: 0.52 0.22 2;
+    --chart-1: 0.52 0.22 2;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.13 0.012 310;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.52 0.22 2;
+    --sidebar-primary-foreground: 0.97 0 0;
+    --sidebar-accent: 0.18 0.06 5;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.97 0 0 / 10%;
+    --sidebar-ring: 0.52 0.22 2;
+  }
+
+  .dark {
+    --background: 0.09 0.005 285;
+    --foreground: 0.97 0 0;
+    --card: 0.13 0.012 310;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.13 0.012 310;
+    --popover-foreground: 0.97 0 0;
+    --primary: 0.52 0.22 2;
+    --primary-foreground: 0.97 0 0;
+    --secondary: 0.18 0.06 5;
+    --secondary-foreground: 0.97 0 0;
+    --muted: 0.18 0.025 310;
+    --muted-foreground: 0.72 0 0;
+    --accent: 0.22 0.08 5;
+    --accent-foreground: 0.97 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.97 0 0 / 10%;
+    --input: 0.97 0 0 / 12%;
+    --ring: 0.52 0.22 2;
+    --sidebar: 0.13 0.012 310;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.52 0.22 2;
+    --sidebar-primary-foreground: 0.97 0 0;
+    --sidebar-accent: 0.18 0.06 5;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.97 0 0 / 10%;
+    --sidebar-ring: 0.52 0.22 2;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    background-color: #0b0b0d;
+    color: #ffffff;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@layer utilities {
+  .font-montserrat {
+    font-family: "Montserrat", sans-serif;
+  }
+  .font-inter {
+    font-family: "Inter", sans-serif;
+  }
+  .text-magenta {
+    color: #d12a73;
+  }
+  .bg-magenta {
+    background-color: #c2185b;
+  }
+  .bg-magenta-hover:hover {
+    background-color: #d12a73;
+  }
+  .border-magenta {
+    border-color: #c2185b;
+  }
+  .bg-dark-plum {
+    background-color: #1a0912;
+  }
+  .bg-deep-plum {
+    background-color: #2a0e1b;
+  }
+  .hero-vignette {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+  }
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+.reveal-delay-4 {
+  transition-delay: 0.4s;
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
